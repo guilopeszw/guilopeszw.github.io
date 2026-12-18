@@ -1,8 +1,19 @@
 // everything on the page. all lowercase by design.
 
-export const bio = [
-  "software engineer at tela, making brazil's biggest companies compound. computer science at ufpb, from joão pessoa, brazil.",
-  "i also research betting fraud with lotep and the civil police of paraíba, built a chord-recognition api at moises and evaluated a medical-imaging model at upenn.",
+export const role = {
+  title: "software engineer @",
+  company: "tela.com",
+  url: "https://www.tela.com/",
+  tagline: "making brazil's biggest companies compound.",
+};
+
+// shown as a file tree: one folder per place, the work inside it
+export const experience = [
+  { org: "tela.com", when: "2026 — now", items: ["software engineer"] },
+  { org: "lotep", when: "2025 — now", items: ["researching betting fraud with the civil police of paraíba"] },
+  { org: "moises", when: "2025", items: ["built a chord-recognition api"] },
+  { org: "upenn", when: "2025", items: ["evaluated a medical-imaging model"] },
+  { org: "ufpb", when: "2024 — 2027", items: ["computer science", "joão pessoa, brazil"] },
 ];
 
 export const writing = [

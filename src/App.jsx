@@ -1,5 +1,5 @@
 import Sketch from "./components/Sketch";
-import { bio, writing, projects, links } from "./data";
+import { role, experience, writing, projects, links } from "./data";
 
 const ext = { target: "_blank", rel: "noopener" };
 
@@ -9,10 +9,32 @@ export default function App() {
       <header className="intro">
         <div>
           <h1>guilherme lopes</h1>
-          {bio.map((p, i) => <p key={i}>{p}</p>)}
+          <p className="title">
+            {role.title} <a href={role.url} {...ext}>{role.company}</a>
+          </p>
+          <p className="tagline">{role.tagline}</p>
         </div>
         <Sketch />
       </header>
+
+      <section aria-labelledby="experience">
+        <h2 id="experience">experience</h2>
+        <ul className="tree">
+          {experience.map((e) => (
+            <li key={e.org}>
+              <details open>
+                <summary>
+                  <span className="dir">{e.org}/</span>
+                  <span className="meta">{e.when}</span>
+                </summary>
+                <ul>
+                  {e.items.map((it) => <li key={it}><p>{it}</p></li>)}
+                </ul>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="writing">
         <h2 id="writing">writing</h2>

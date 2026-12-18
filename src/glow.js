@@ -1,7 +1,7 @@
 // muted text brightens in a soft circle around the pointer (see .heat in index.css).
 // the pointer position is written per element in its own coordinates, because chrome misplaces
 // a viewport-fixed background once it is clipped to text. fine pointers only, one rAF per frame.
-const SELECTOR = "main:not(.post) :is(p, h2, .meta, footer a)";
+const SELECTOR = "main:not(.post) :is(p:not(.title), h2, .meta, footer a)";
 
 export function startGlow() {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
