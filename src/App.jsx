@@ -3,10 +3,40 @@ import { role, experience, awards, writing, projects, links } from "./data";
 
 const ext = { target: "_blank", rel: "noopener" };
 
-// a tree leaf: plain text, or a link when the item has a url
-function Leaf({ item }) {
-  if (typeof item === "string") return <p>{item}</p>;
-  return <p><a href={item.url} {...ext}>{item.text}</a></p>;
+// one row of the file tree; top-level rows are folders that open and close
+function Label({ node, top }) {
+  const text = node.url ? <a href={node.url} {...ext}>{node.label}</a> : node.label;
+  return (
+    <>
+      <span className={top ? "dir" : "leaf"}>
+        {node.logo && <img className={node.invert ? "logo invert" : "logo"} src={"/logos/" + node.logo} alt="" width="14" height="14" />}
+        {text}{top ? "/" : ""}
+      </span>
+      {node.when && <span className="meta">{node.when}</span>}
+    </>
+  );
+}
+
+function Tree({ nodes, top = false }) {
+  return (
+    <ul className={top ? "tree" : undefined}>
+      {nodes.map((n) => (
+        <li key={n.label}>
+          {top ? (
+            <details open>
+              <summary><Label node={n} top /></summary>
+              {n.children && <Tree nodes={n.children} />}
+            </details>
+          ) : (
+            <>
+              <p className="node"><Label node={n} /></p>
+              {n.children && <Tree nodes={n.children} />}
+            </>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default function App() {
@@ -25,28 +55,12 @@ export default function App() {
 
       <section aria-labelledby="experience">
         <h2 id="experience">experience</h2>
-        <ul className="tree">
-          {experience.map((e) => (
-            <li key={e.org}>
-              <details open>
-                <summary>
-                  <span className="dir">{e.org}/</span>
-                  <span className="meta">{e.when}</span>
-                </summary>
-                <ul>
-                  {e.items.map((it) => <li key={it.text || it}><Leaf item={it} /></li>)}
-                </ul>
-              </details>
-            </li>
-          ))}
-        </ul>
+        <Tree nodes={experience} top />
       </section>
 
       <section aria-labelledby="awards">
         <h2 id="awards">awards</h2>
-        <ul className="tree">
-          {awards.map((a) => <li key={a.text}><Leaf item={a} /></li>)}
-        </ul>
+        <Tree nodes={awards} top />
       </section>
 
       <section aria-labelledby="writing">

@@ -7,26 +7,48 @@ export const role = {
   tagline: "making brazil's biggest companies compound.",
 };
 
-// shown as a file tree: one folder per place, the work inside it
+// both lists render as a file tree. a node has a label, optional logo, date, url and children.
+// dates follow linkedin; moises and upenn come from the earlier version of this site.
 export const experience = [
-  { org: "tela.com", when: "2026 — now", items: ["software engineer"] },
-  { org: "aria/lotep", when: "2025 — now", items: ["researching betting fraud with the civil police of paraíba"] },
-  { org: "moises", when: "2025", items: ["built a chord-recognition api"] },
-  { org: "aria/upenn", when: "2025", items: ["evaluated a medical-imaging model"] },
   {
-    org: "tail", when: "2024 — now",
-    items: [
-      "trainee",
-      { text: "researcher on sente.ai", url: "https://github.com/TailUFPB/SENTE-AI" },
-      "led tail's trainees",
+    label: "tela.com", logo: "tela.jpg", when: "sep 2026 — now",
+    children: [{ label: "software engineer, ai team" }],
+  },
+  {
+    label: "aria/lotep", logo: "aria.jpg", when: "nov 2025 — now",
+    children: [{ label: "researcher", children: [{ label: "lottery data ingestion, preprocessing and monitoring for the government of paraíba" }] }],
+  },
+  {
+    label: "tail", logo: "tail.jpg", when: "jul 2025 — now",
+    children: [
+      { label: "team lead", when: "aug 2026 — now", children: [{ label: "led 10 trainees in the 2026.2 rotation and built the tail website" }] },
+      { label: "music and accessibility researcher", when: "mar — aug 2026", url: "https://github.com/TailUFPB/SENTE-AI", children: [{ label: "sente.ai, a model that turns songs into haptic vibrations" }] },
+      { label: "trainee", when: "jul 2025 — mar 2026", children: [{ label: "led a team of 5 to build produce.it, a pytorch mixing assistant" }] },
     ],
   },
-  { org: "ufpb", when: "2024 — 2027", items: ["computer science"] },
+  {
+    label: "moises", logo: "moises.png", invert: true, when: "sep — dec 2025",
+    children: [{ label: "volunteer swe", children: [{ label: "built a sub-5ms chord-recognition api" }] }],
+  },
+  {
+    label: "aria/upenn", logo: "upenn.png", when: "jul — sep 2025",
+    children: [{ label: "volunteer researcher", children: [{ label: "evaluated a medical-imaging model" }] }],
+  },
+  {
+    label: "ufpb", logo: "ufpb.png", when: "jul 2024 — jul 2028",
+    children: [{ label: "b.sc. computer science" }],
+  },
 ];
 
 export const awards = [
-  { text: "1st place · cognition hackathon", url: "https://www.hackiabrasil.com/" },
-  { text: "3rd place · converge hackathon by tako", url: "https://luma.com/gfou18h1" },
+  {
+    label: "victor lazarte × pedro franceschi × cognition × trilha", logo: "hackia.png", when: "dec 2026",
+    children: [{ label: "1st place", children: [{ label: "noid, an ai agent that investigates and isolates compromised iot devices" }] }],
+  },
+  {
+    label: "converge challenge, powered by tako", logo: "tako.png", when: "nov 2026",
+    children: [{ label: "3rd place", children: [{ label: "daiku, ai agents that take paperwork off site engineers' hands" }] }],
+  },
 ];
 
 export const writing = [
@@ -40,9 +62,9 @@ export const writing = [
 
 export const projects = [
   { name: "poach", desc: "a little mac app that records ui you like and hands it to your coding agent.", url: "https://github.com/guilopeszw/poach" },
-  { name: "susflow", desc: "etl pipeline and local data lake for brazil's public-health data.", url: "https://github.com/OncoAtlas/susflow" },
-  { name: "produce.it", desc: "an audio assistant that balances mixes, built with a team of five.", url: "https://github.com/guilopeszw/Produce.it" },
-  { name: "sente.ai", desc: "a model that turns music into haptics.", url: "https://github.com/TailUFPB/SENTE-AI" },
+  { name: "susflow", desc: "high-performance etl pipeline and local data lake for datasus public-health data.", url: "https://github.com/OncoAtlas/susflow" },
+  { name: "produce.it", desc: "crnn/pytorch audio analysis assistant for audio engineers.", url: "https://github.com/guilopeszw/Produce.it" },
+  { name: "sente.ai", desc: "a model that converts music into haptic mappings.", url: "https://github.com/TailUFPB/SENTE-AI" },
 ];
 
 export const links = [
