@@ -12,10 +12,14 @@ function Label({ node, top, slash = true }) {
         {node.logo && <img className={"logo " + (node.fx || "")} src={"/logos/" + node.logo} alt="" width="14" height="14" />}
         {text}{top && slash ? "/" : ""}
       </span>
-      {node.when && <span className={top ? "meta closed-only" : "meta"}>{node.when}</span>}
+      {node.when && <span className={top ? "meta date closed-only" : "meta date"}>{node.when.replace(" — ", "\u2009–\u2009")}</span>}
     </>
   );
 }
+
+// a role starts open while it is current ("now"); past roles start closed.
+// on a top-level folder the date moves to the first row once open.
+const isOpen = (n, allOpen) => allOpen || !n.when || n.when.includes("now");
 
 function Tree({ nodes, top = false, slash = true, allOpen = false }) {
   return (
@@ -23,20 +27,24 @@ function Tree({ nodes, top = false, slash = true, allOpen = false }) {
       {nodes.map((n) => (
         <li key={n.label}>
           {top ? (
-            // folders start open only while the role is current; once open, the date
-            // moves from the folder to its first row (unless that row has its own date)
-            <details open={allOpen || !n.when || n.when.includes("now") || undefined}>
+            <details open={isOpen(n, allOpen) || undefined}>
               <summary><Label node={n} top slash={slash} /></summary>
               {n.children && (
                 <Tree
-                  nodes={n.children.map((c, i) => (i === 0 && !c.when && n.when ? { ...c, when: n.when } : c))}
+                  allOpen={allOpen}
+                  nodes={n.children.map((c, i) => (i === 0 && !c.when && n.when ? { ...c, when: n.when, inherited: true } : c))}
                 />
               )}
+            </details>
+          ) : n.children && n.when && !n.inherited ? (
+            <details className="sub" open={isOpen(n, allOpen) || undefined}>
+              <summary className="node"><Label node={n} /></summary>
+              <Tree nodes={n.children} allOpen={allOpen} />
             </details>
           ) : (
             <>
               <p className="node"><Label node={n} /></p>
-              {n.children && <Tree nodes={n.children} />}
+              {n.children && <Tree nodes={n.children} allOpen={allOpen} />}
             </>
           )}
         </li>

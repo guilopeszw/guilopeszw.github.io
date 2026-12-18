@@ -1,6 +1,6 @@
 // everything on the page. all lowercase by design.
 
-export const degree = "b.sc. computer science · ufpb";
+export const degree = "b.sc. computer science @ ufpb";
 
 export const role = {
   title: "software engineer @",
@@ -24,7 +24,7 @@ export const experience = [
     label: "tail", logo: "tail.jpg", fx: "bright", when: "jul 2025 — now",
     children: [
       { label: "leader", when: "aug 2026 — now", children: [{ label: "led 10 trainees in the 2026.2 rotation and built the tail website" }] },
-      { label: "researcher", when: "mar — aug 2026", url: "https://github.com/TailUFPB/SENTE-AI", children: [{ label: "built a model that turns music into haptics" }] },
+      { label: "researcher", when: "mar — aug 2026", children: [{ label: "built a model that turns music into haptics" }] },
       { label: "trainee", when: "jul 2025 — mar 2026", children: [{ label: "led a team of 5 to build produce.it, a pytorch mixing assistant" }] },
     ],
   },

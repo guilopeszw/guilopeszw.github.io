@@ -81,11 +81,11 @@ p.title + p.tagline { margin-top: 0.15rem; }
   left: 0.4rem; top: 0; bottom: 0;
   border-left: 1px solid #3a3935;
 }
-.tree li:last-child::before { bottom: auto; height: 0.95rem; }
+.tree li:last-child::before { bottom: auto; height: 0.8rem; }
 .tree li::after {
   content: "";
   position: absolute;
-  left: 0.4rem; top: 0.95rem;
+  left: 0.4rem; top: 0.8rem;
   width: 0.7rem;
   border-top: 1px solid #3a3935;
 }
@@ -93,7 +93,7 @@ p.title + p.tagline { margin-top: 0.15rem; }
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.2rem 0;
+  padding: 0.1rem 0;
   list-style: none;
   cursor: pointer;
   user-select: none;
@@ -106,12 +106,20 @@ p.title + p.tagline { margin-top: 0.15rem; }
 }
 .tree summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .tree ul li { padding-top: 0.05rem; padding-bottom: 0.05rem; }
-.tree p.node { margin: 0; display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.15rem 0; }
+.tree p.node { margin: 0; display: flex; justify-content: space-between; gap: 1rem; padding: 0.05rem 0; }
 .tree .leaf { color: inherit; }
 .tree ul ul p.node { color: var(--muted); }
 .tree ul > li > p.node { color: #b5b3ad; }
 .tree p a { font-weight: 400; color: var(--fg); }
 .tree .meta { white-space: nowrap; }
+/* dates: aligned digits, one quieter tone than the descriptions */
+.tree .date { font-size: 12px; font-variant-numeric: tabular-nums; color: #6f6d67; letter-spacing: 0.01em; }
+/* past sub-roles open and close like folders, without the slash */
+.tree summary.node { color: #b5b3ad; }
+.tree details.sub:not([open]) > summary.node { color: var(--muted); }
+@media (hover: hover) and (pointer: fine) {
+  .tree summary.node:hover { color: var(--accent); }
+}
 .logo { width: 14px; height: 14px; border-radius: 3px; margin-right: 0.45rem; vertical-align: -2px; filter: grayscale(1); opacity: 0.85; }
 .logo.invert { filter: grayscale(1) invert(1); }
 .logo.bright { filter: grayscale(1) brightness(3) contrast(1.4); opacity: 1; }
