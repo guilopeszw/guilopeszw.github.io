@@ -18,12 +18,12 @@ export const experience = [
   },
   {
     label: "aria/lotep", logo: "aria.jpg", when: "nov 2025 — now",
-    children: [{ label: "researcher", children: [{ label: "built scalable apis processing 3m+ betting events monthly with the civil police of paraíba and lotep" }] }],
+    children: [{ label: "researcher", children: [{ label: "enabled lottery data ingestion for the state of paraíba" }] }],
   },
   {
-    label: "tail", logo: "tail.jpg", fx: "bright", whenClosed: "jul 2025 — now",
+    label: "tail", logo: "tail.jpg", fx: "bright", when: "jul 2025 — now",
     children: [
-      { label: "team lead", when: "aug 2026 — now", children: [{ label: "led 10 trainees in the 2026.2 rotation and built the tail website" }] },
+      { label: "leader", when: "aug 2026 — now", children: [{ label: "led 10 trainees in the 2026.2 rotation and built the tail website" }] },
       { label: "researcher", when: "mar — aug 2026", url: "https://github.com/TailUFPB/SENTE-AI", children: [{ label: "built a model that turns music into haptics" }] },
       { label: "trainee", when: "jul 2025 — mar 2026", children: [{ label: "led a team of 5 to build produce.it, a pytorch mixing assistant" }] },
     ],

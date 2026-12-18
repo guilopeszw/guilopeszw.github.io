@@ -12,21 +12,26 @@ function Label({ node, top, slash = true }) {
         {node.logo && <img className={"logo " + (node.fx || "")} src={"/logos/" + node.logo} alt="" width="14" height="14" />}
         {text}{top && slash ? "/" : ""}
       </span>
-      {node.when && <span className="meta">{node.when}</span>}
-      {node.whenClosed && <span className="meta closed-only">{node.whenClosed}</span>}
+      {node.when && <span className={top ? "meta closed-only" : "meta"}>{node.when}</span>}
     </>
   );
 }
 
-function Tree({ nodes, top = false, slash = true }) {
+function Tree({ nodes, top = false, slash = true, allOpen = false }) {
   return (
     <ul className={top ? "tree" : undefined}>
       {nodes.map((n) => (
         <li key={n.label}>
           {top ? (
-            <details open>
+            // folders start open only while the role is current; once open, the date
+            // moves from the folder to its first row (unless that row has its own date)
+            <details open={allOpen || !n.when || n.when.includes("now") || undefined}>
               <summary><Label node={n} top slash={slash} /></summary>
-              {n.children && <Tree nodes={n.children} />}
+              {n.children && (
+                <Tree
+                  nodes={n.children.map((c, i) => (i === 0 && !c.when && n.when ? { ...c, when: n.when } : c))}
+                />
+              )}
             </details>
           ) : (
             <>
@@ -61,7 +66,7 @@ export default function App() {
 
       <section aria-labelledby="awards">
         <h2 id="awards">awards</h2>
-        <Tree nodes={awards} top slash={false} />
+        <Tree nodes={awards} top slash={false} allOpen />
       </section>
 
       <section aria-labelledby="writing">
