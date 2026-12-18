@@ -1,23 +1,26 @@
-// tracks the pointer in viewport coords so muted text can brighten around it (see .heat in index.css).
-// fine pointers only, never under reduced motion; one rAF write per frame.
-export function startGlow() {
-  const fine = matchMedia("(hover: hover) and (pointer: fine)");
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-  if (!fine.matches || still.matches) return () => {};
+// muted text brightens in a soft circle around the pointer (see .heat in index.css).
+// the pointer position is written per element in its own coordinates, because chrome misplaces
+// a viewport-fixed background once it is clipped to text. fine pointers only, one rAF per frame.
+const SELECTOR = "main:not(.post) :is(p, h2, .meta, footer a)";
 
-  const root = document.documentElement;
-  let frame = 0, x = -999, y = -999;
+export function startGlow() {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+
+  let frame = 0, x = 0, y = 0;
   const paint = () => {
     frame = 0;
-    root.style.setProperty("--gx", x + "px");
-    root.style.setProperty("--gy", y + "px");
+    for (const el of document.querySelectorAll(SELECTOR)) {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--gx", x - r.left + "px");
+      el.style.setProperty("--gy", y - r.top + "px");
+    }
   };
   const move = (e) => {
     x = e.clientX; y = e.clientY;
-    root.classList.add("glow");
+    document.documentElement.classList.add("glow");
     if (!frame) frame = requestAnimationFrame(paint);
   };
-  const leave = () => root.classList.remove("glow");
+  const leave = () => document.documentElement.classList.remove("glow");
   addEventListener("pointermove", move, { passive: true });
   document.addEventListener("pointerleave", leave);
   return () => {
