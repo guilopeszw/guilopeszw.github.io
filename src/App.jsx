@@ -77,8 +77,8 @@ export default function App() {
         <Tree nodes={experience} top />
       </section>
 
-      <section aria-labelledby="awards">
-        <h2 id="awards">awards</h2>
+      <section aria-labelledby="hackathons">
+        <h2 id="hackathons">hackathons</h2>
         <Tree nodes={awards} top slash={false} fixed />
       </section>
 

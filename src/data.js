@@ -14,7 +14,7 @@ export const role = {
 export const experience = [
   {
     label: "tela.com", logo: "tela.jpg", when: "sep 2026 — now",
-    children: [{ label: "software engineer, ai team" }],
+    children: [{ label: "ai team" }],
   },
   {
     label: "aria/lotep", logo: "aria.jpg", when: "nov 2025 — now",
