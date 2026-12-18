@@ -10,10 +10,23 @@ export const role = {
 // shown as a file tree: one folder per place, the work inside it
 export const experience = [
   { org: "tela.com", when: "2026 — now", items: ["software engineer"] },
-  { org: "lotep", when: "2025 — now", items: ["researching betting fraud with the civil police of paraíba"] },
+  { org: "aria/lotep", when: "2025 — now", items: ["researching betting fraud with the civil police of paraíba"] },
   { org: "moises", when: "2025", items: ["built a chord-recognition api"] },
-  { org: "upenn", when: "2025", items: ["evaluated a medical-imaging model"] },
-  { org: "ufpb", when: "2024 — 2027", items: ["computer science", "joão pessoa, brazil"] },
+  { org: "aria/upenn", when: "2025", items: ["evaluated a medical-imaging model"] },
+  {
+    org: "tail", when: "2024 — now",
+    items: [
+      "trainee",
+      { text: "researcher on sente.ai", url: "https://github.com/TailUFPB/SENTE-AI" },
+      "led tail's trainees",
+    ],
+  },
+  { org: "ufpb", when: "2024 — 2027", items: ["computer science"] },
+];
+
+export const awards = [
+  { text: "1st place · cognition hackathon", url: "https://www.hackiabrasil.com/" },
+  { text: "3rd place · converge hackathon by tako", url: "https://luma.com/gfou18h1" },
 ];
 
 export const writing = [

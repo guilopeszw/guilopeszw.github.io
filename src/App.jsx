@@ -1,7 +1,13 @@
 import Sketch from "./components/Sketch";
-import { role, experience, writing, projects, links } from "./data";
+import { role, experience, awards, writing, projects, links } from "./data";
 
 const ext = { target: "_blank", rel: "noopener" };
+
+// a tree leaf: plain text, or a link when the item has a url
+function Leaf({ item }) {
+  if (typeof item === "string") return <p>{item}</p>;
+  return <p><a href={item.url} {...ext}>{item.text}</a></p>;
+}
 
 export default function App() {
   return (
@@ -28,11 +34,18 @@ export default function App() {
                   <span className="meta">{e.when}</span>
                 </summary>
                 <ul>
-                  {e.items.map((it) => <li key={it}><p>{it}</p></li>)}
+                  {e.items.map((it) => <li key={it.text || it}><Leaf item={it} /></li>)}
                 </ul>
               </details>
             </li>
           ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="awards">
+        <h2 id="awards">awards</h2>
+        <ul className="tree">
+          {awards.map((a) => <li key={a.text}><Leaf item={a} /></li>)}
         </ul>
       </section>
 
