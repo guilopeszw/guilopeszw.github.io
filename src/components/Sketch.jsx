@@ -18,10 +18,10 @@ export default function Sketch() {
     <svg className="sketch" viewBox="230 110 560 680" role="img" aria-label="hand-drawn sketch of guilherme">
       <defs>
         <filter id="boil" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1">
-            {!still && <animate attributeName="seed" values="1;2;3;4" dur="0.6s" calcMode="discrete" repeatCount="indefinite" />}
+          <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1">
+            {!still && <animate attributeName="seed" values="1;2;3;4" dur="0.45s" calcMode="discrete" repeatCount="indefinite" />}
           </feTurbulence>
-          <feDisplacementMap in="SourceGraphic" scale="4" />
+          <feDisplacementMap in="SourceGraphic" scale="9" />
         </filter>
       </defs>
       <g filter={still ? undefined : "url(#boil)"}>
