@@ -1,30 +1,30 @@
 import Sketch from "./components/Sketch";
-import { role, experience, awards, writing, projects, links } from "./data";
+import { degree, role, experience, awards, writing, projects, links } from "./data";
 
 const ext = { target: "_blank", rel: "noopener" };
 
 // one row of the file tree; top-level rows are folders that open and close
-function Label({ node, top }) {
+function Label({ node, top, slash = true }) {
   const text = node.url ? <a href={node.url} {...ext}>{node.label}</a> : node.label;
   return (
     <>
       <span className={top ? "dir" : "leaf"}>
         {node.logo && <img className={node.invert ? "logo invert" : "logo"} src={"/logos/" + node.logo} alt="" width="14" height="14" />}
-        {text}{top ? "/" : ""}
+        {text}{top && slash ? "/" : ""}
       </span>
       {node.when && <span className="meta">{node.when}</span>}
     </>
   );
 }
 
-function Tree({ nodes, top = false }) {
+function Tree({ nodes, top = false, slash = true }) {
   return (
     <ul className={top ? "tree" : undefined}>
       {nodes.map((n) => (
         <li key={n.label}>
           {top ? (
             <details open>
-              <summary><Label node={n} top /></summary>
+              <summary><Label node={n} top slash={slash} /></summary>
               {n.children && <Tree nodes={n.children} />}
             </details>
           ) : (
@@ -44,7 +44,7 @@ export default function App() {
     <main>
       <header className="intro">
         <div>
-          <h1>guilherme lopes</h1>
+          <h1>guilherme lopes <span className="degree">{degree}</span></h1>
           <p className="title">
             {role.title} <a href={role.url} {...ext}>{role.company}</a>
           </p>
@@ -60,7 +60,7 @@ export default function App() {
 
       <section aria-labelledby="awards">
         <h2 id="awards">awards</h2>
-        <Tree nodes={awards} top />
+        <Tree nodes={awards} top slash={false} />
       </section>
 
       <section aria-labelledby="writing">

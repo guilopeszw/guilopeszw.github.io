@@ -1,5 +1,7 @@
 // everything on the page. all lowercase by design.
 
+export const degree = "b.sc. computer science · ufpb";
+
 export const role = {
   title: "software engineer @",
   company: "tela.com",
@@ -16,27 +18,21 @@ export const experience = [
   },
   {
     label: "aria/lotep", logo: "aria.jpg", when: "nov 2025 — now",
-    children: [{ label: "researcher", children: [{ label: "lottery data ingestion, preprocessing and monitoring for the government of paraíba" }] }],
+    children: [{ label: "researcher", children: [{ label: "researching betting fraud with the civil police of paraíba" }] }],
   },
   {
-    label: "tail", logo: "tail.jpg", when: "jul 2025 — now",
+    label: "tail", logo: "tail.jpg",
     children: [
-      { label: "team lead", when: "aug 2026 — now", children: [{ label: "led 10 trainees in the 2026.2 rotation and built the tail website" }] },
-      { label: "music and accessibility researcher", when: "mar — aug 2026", url: "https://github.com/TailUFPB/SENTE-AI", children: [{ label: "sente.ai, a model that turns songs into haptic vibrations" }] },
-      { label: "trainee", when: "jul 2025 — mar 2026", children: [{ label: "led a team of 5 to build produce.it, a pytorch mixing assistant" }] },
+      { label: "music and accessibility researcher", when: "mar — aug 2026", url: "https://github.com/TailUFPB/SENTE-AI", children: [{ label: "sente.ai, a model that turns music into haptics" }] },
     ],
   },
   {
-    label: "moises", logo: "moises.png", invert: true, when: "sep — dec 2025",
+    label: "moises", logo: "moises.png", when: "sep — dec 2025",
     children: [{ label: "volunteer swe", children: [{ label: "built a sub-5ms chord-recognition api" }] }],
   },
   {
     label: "aria/upenn", logo: "upenn.png", when: "jul — sep 2025",
     children: [{ label: "volunteer researcher", children: [{ label: "evaluated a medical-imaging model" }] }],
-  },
-  {
-    label: "ufpb", logo: "ufpb.png", when: "jul 2024 — jul 2028",
-    children: [{ label: "b.sc. computer science" }],
   },
 ];
 
@@ -62,9 +58,9 @@ export const writing = [
 
 export const projects = [
   { name: "poach", desc: "a little mac app that records ui you like and hands it to your coding agent.", url: "https://github.com/guilopeszw/poach" },
-  { name: "susflow", desc: "high-performance etl pipeline and local data lake for datasus public-health data.", url: "https://github.com/OncoAtlas/susflow" },
-  { name: "produce.it", desc: "crnn/pytorch audio analysis assistant for audio engineers.", url: "https://github.com/guilopeszw/Produce.it" },
-  { name: "sente.ai", desc: "a model that converts music into haptic mappings.", url: "https://github.com/TailUFPB/SENTE-AI" },
+  { name: "susflow", desc: "etl pipeline and local data lake for brazil's public-health data.", url: "https://github.com/OncoAtlas/susflow" },
+  { name: "produce.it", desc: "an audio assistant that balances mixes, built with a team of five.", url: "https://github.com/guilopeszw/Produce.it" },
+  { name: "sente.ai", desc: "a model that turns music into haptics.", url: "https://github.com/TailUFPB/SENTE-AI" },
 ];
 
 export const links = [
