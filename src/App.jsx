@@ -31,7 +31,7 @@ export default function App() {
         <ul>
           {projects.map((p) => (
             <li key={p.name}>
-              <a href={p.url} {...ext}>{p.name} <span aria-hidden="true">↗</span></a>
+              <a href={p.url} {...ext}>{p.name}</a>
               <p>{p.desc}</p>
             </li>
           ))}

@@ -3,6 +3,7 @@
   --fg: #1a1a18;
   --muted: #64625c;
   --accent: #b42318;
+  --hot: #000000;
   color-scheme: light dark;
 }
 
@@ -12,6 +13,7 @@
     --fg: #ecebe6;
     --muted: #9d9b94;
     --accent: #f97066;
+  --hot: #ffffff;
   }
 }
 
@@ -46,39 +48,20 @@ p + p { margin-top: 0.6rem; }
 }
 
 ul { list-style: none; display: grid; gap: 0.9rem; }
-.row { display: grid; }
+.row { display: grid; justify-items: start; }
 .meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
 
 a {
-  position: relative;
   color: var(--fg);
   font-weight: 500;
   text-decoration: none;
-  transition: color 150ms ease;
-}
-a span {
-  display: inline-block;
-  color: var(--muted);
-  font-weight: 400;
-  transition: color 150ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-/* underline drawn from the left on hover, like a pen stroke */
-a::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: -1px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  /* underline lives in the background so it hugs the text and follows line wraps */
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat;
+  transition: color 150ms ease, background-size 250ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  a:hover, a:hover span { color: var(--accent); }
-  a:hover::after { transform: scaleX(1); }
-  a:hover span { transform: translate(2px, -2px); }
+  a:hover { color: var(--accent); background-size: 100% 1px; }
 }
 
 a:focus-visible {
@@ -103,6 +86,16 @@ footer a { font-weight: 400; color: var(--muted); }
   to { clip-path: inset(0 0 0 0); }
 }
 
+/* heatmap: muted text brightens toward --hot inside a soft circle around the pointer.
+   the gradient is fixed to the viewport, so every line shares one light source. */
+.glow main:not(.post) :is(p, h2, .meta, footer a) {
+  background: radial-gradient(200px circle at var(--gx) var(--gy), var(--hot) 15%, var(--muted) 75%) fixed;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.glow main:not(.post) footer a:hover { background: none; color: var(--accent); }
+
 /* post page */
 .post { gap: 2rem; }
 .post .back { font-weight: 400; color: var(--muted); justify-self: start; }
@@ -110,8 +103,7 @@ footer a { font-weight: 400; color: var(--muted); }
 .post article p { color: var(--fg); font-size: 14px; line-height: 1.7; }
 .post article p + p { margin-top: 1rem; }
 .post article h2 { color: var(--fg); font-weight: 500; font-size: 14px; margin: 2rem 0 0.75rem; }
-.post article a { font-weight: 400; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 2px; }
-.post article a::after { display: none; }
+.post article a { font-weight: 400; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 2px; background: none; }
 
 /* one entrance on load, staggered by section */
 main > * { animation: enter 250ms cubic-bezier(0.23, 1, 0.32, 1) both; }
@@ -126,5 +118,5 @@ main > :nth-child(4) { animation-delay: 180ms; }
 
 @media (prefers-reduced-motion: reduce) {
   main > *, .sketch { animation: none; }
-  a, a span, a::after { transition: none; }
+  a { transition: none; }
 }

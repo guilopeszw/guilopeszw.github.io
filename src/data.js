@@ -7,7 +7,7 @@ export const bio = [
 
 export const writing = [
   {
-    title: "o que um projeto de ai deixa para o próximo",
+    title: "what does an ai project leave behind for the next one",
     with: "rodrigo bobrow",
     date: "nov 2026",
     url: "/blog/what-does-an-ai-project-leave-behind-for-the-next-one/",
