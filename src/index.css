@@ -108,6 +108,8 @@ p.title + p.tagline { margin-top: 0.15rem; }
 .tree ul li { padding-top: 0.05rem; padding-bottom: 0.05rem; }
 .tree p.node { margin: 0; display: flex; justify-content: space-between; gap: 1rem; padding: 0.05rem 0; }
 .tree .leaf { color: inherit; }
+.tree p.node.head { color: var(--fg); }
+.tree p.node.head .dir { cursor: default; }
 .tree ul ul p.node { color: var(--muted); }
 .tree ul > li > p.node { color: #b5b3ad; }
 .tree p a { font-weight: 400; color: var(--fg); }
@@ -122,6 +124,7 @@ p.title + p.tagline { margin-top: 0.15rem; }
 }
 .logo { width: 14px; height: 14px; border-radius: 3px; margin-right: 0.45rem; vertical-align: -2px; filter: grayscale(1); opacity: 0.85; }
 .logo.invert { filter: grayscale(1) invert(1); }
+.logo.boxed { background: #000; padding: 1px; box-sizing: border-box; }
 .logo.bright { filter: grayscale(1) brightness(3) contrast(1.4); opacity: 1; }
 /* a date that only shows while its folder is closed */
 .tree details[open] > summary .closed-only { display: none; }

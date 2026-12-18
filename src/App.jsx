@@ -21,12 +21,17 @@ function Label({ node, top, slash = true }) {
 // on a top-level folder the date moves to the first row once open.
 const isOpen = (n, allOpen) => allOpen || !n.when || n.when.includes("now");
 
-function Tree({ nodes, top = false, slash = true, allOpen = false }) {
+function Tree({ nodes, top = false, slash = true, allOpen = false, fixed = false }) {
   return (
     <ul className={top ? "tree" : undefined}>
       {nodes.map((n) => (
         <li key={n.label}>
-          {top ? (
+          {top && fixed ? (
+            <>
+              <p className="node head"><Label node={{ ...n, when: undefined }} top slash={slash} /></p>
+              {n.children && <Tree allOpen nodes={n.children.map((c, i) => (i === 0 && !c.when && n.when ? { ...c, when: n.when, inherited: true } : c))} />}
+            </>
+          ) : top ? (
             <details open={isOpen(n, allOpen) || undefined}>
               <summary><Label node={n} top slash={slash} /></summary>
               {n.children && (
@@ -74,7 +79,7 @@ export default function App() {
 
       <section aria-labelledby="awards">
         <h2 id="awards">awards</h2>
-        <Tree nodes={awards} top slash={false} allOpen />
+        <Tree nodes={awards} top slash={false} fixed />
       </section>
 
       <section aria-labelledby="writing">
