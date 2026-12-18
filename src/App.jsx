@@ -1,3 +1,4 @@
+import Sketch from "./components/Sketch";
 import { bio, writing, projects, links } from "./data";
 
 const ext = { target: "_blank", rel: "noopener" };
@@ -6,6 +7,7 @@ export default function App() {
   return (
     <main>
       <header>
+        <Sketch />
         <h1>guilherme lopes</h1>
         {bio.map((p, i) => <p key={i}>{p}</p>)}
       </header>

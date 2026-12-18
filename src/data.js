@@ -1,8 +1,8 @@
 // everything on the page. all lowercase by design.
 
 export const bio = [
-  "software engineer at tela, building ai agents for enterprises. computer science at ufpb, from joão pessoa, brazil.",
-  "before tela i researched betting fraud with lotep and the civil police of paraíba, built a chord-recognition api at moises and evaluated a medical-imaging model at upenn.",
+  "software engineer at tela, making brazil's biggest companies compound. computer science at ufpb, from joão pessoa, brazil.",
+  "i also research betting fraud with lotep and the civil police of paraíba, built a chord-recognition api at moises and evaluated a medical-imaging model at upenn.",
 ];
 
 export const writing = [
