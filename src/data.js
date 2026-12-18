@@ -1,75 +1,31 @@
-// single source of truth for everything on the home page. all lowercase by design.
+// everything on the page. all lowercase by design.
 
-export const personal = {
-  name: "guilherme lopes",
-  roleLines: ["software engineer @ tela", "cs @ ufpb"],
-  geo: "🇧🇷 joão pessoa, paraíba → 🇺🇸 san francisco, ca",
-  blogTagline: "blablabla'ing",
-};
-
-export const socials = {
-  email: "guilhermeulopes.work@gmail.com",
-  calendar: "https://cal.com/guilhermeulopes",
-  github: "https://github.com/guilopeszw",
-  linkedin: "https://www.linkedin.com/in/guilherme-u-lopes/",
-  twitter: "https://x.com/guilopeszw",
-};
-
-// the about-me prose, one entry per paragraph
-export const about = [
-  "i joined tail when i started computer science at ufpb — which led me to volunteer at upenn, evaluating the separation of breast and muscular tissue made by a machine-learning model.",
-  "then i volunteered at moises, building a sub-5ms chord-recognition api that became the master's thesis of a moises employee and ufpb student. i idealized produce.it as my final trainee project at tail and led a team of five to build an audio-engineering assistant that balances mixes with pytorch and a crnn.",
-  "after that i joined aria as a senior researcher, working with the civil police of paraíba and lotep to monitor betting across the state. i am now building tela and making enterprise ai easier and better.",
+export const bio = [
+  "software engineer at tela, building ai agents for enterprises. computer science at ufpb, from joão pessoa, brazil.",
+  "before tela i researched betting fraud with lotep and the civil police of paraíba, built a chord-recognition api at moises and evaluated a medical-imaging model at upenn.",
 ];
 
-// newest first
-// `url` is optional; the graph card links to it when present.
-export const experience = [
+export const writing = [
   {
-    org: "tela", role: "software engineer", when: "sep 2026 — now",
-    desc: "making enterprises focus on what matters by automating the rest",
-    url: "https://www.tela.com/",
+    title: "what does an ai project leave behind for the next one",
+    with: "rodrigo bobrow",
+    date: "nov 2026",
+    summary: "when ai picks most of the foundation, what one project hands to the next also includes what nobody checked. in portuguese.",
+    url: "https://tela.com/blog/what-does-an-ai-project-leave-behind-for-the-next-one",
   },
-  {
-    org: "stealth", role: "software engineer", when: "jun — sep 2026", where: "san francisco",
-    desc: "goblin mode.",
-  },
-  {
-    org: "aria / lotep", role: "senior researcher", when: "nov 2025 — now", where: "joão pessoa",
-    desc: "built scalable apis processing 3m+ betting events monthly with the civil police of paraíba and lotep.",
-  },
-  {
-    org: "moises", role: "volunteer swe", when: "sep — dec 2025", where: "remote",
-    desc: "built a sub-5ms chord-recognition api that became a master's thesis.",
-  },
-  {
-    org: "upenn", role: "volunteer researcher", when: "jul — sep 2025", where: "remote",
-    desc: "evaluated a machine-learning model separating breast and muscular tissue.",
-  },
-  {
-    org: "tail", role: "ai researcher & team lead", when: "jul 2025 — now", where: "joão pessoa",
-    desc: "led a team of 5 to create produce.it and then built a frequency-to-haptics model.",
-  },
-];
-
-export const education = [
-  { org: "ufpb", role: "b.sc. computer science", when: "2024 — dec 2027 (expected)" },
 ];
 
 export const projects = [
-  {
-    name: "susflow",
-    desc: "high-performance etl pipeline and standardized local data-lake builder for datasus public-health data.",
-    url: "https://github.com/OncoAtlas/susflow",
-  },
-  {
-    name: "produce.it",
-    desc: "led a team of 5 building a crnn / pytorch-based audio assistant for audio engineers.",
-    url: "https://github.com/guilopeszw/Produce.it",
-  },
-  {
-    name: "sente.ai",
-    desc: "a model that converts music into haptic mappings.",
-    url: "https://github.com/TailUFPB/SENTE-AI",
-  },
+  { name: "poach", desc: "a recipe app that imports from any link.", url: "https://github.com/guilopeszw/poach" },
+  { name: "susflow", desc: "etl pipeline and local data lake for brazil's public-health data.", url: "https://github.com/OncoAtlas/susflow" },
+  { name: "produce.it", desc: "an audio assistant that balances mixes, built with a team of five.", url: "https://github.com/guilopeszw/Produce.it" },
+  { name: "sente.ai", desc: "a model that turns music into haptics.", url: "https://github.com/TailUFPB/SENTE-AI" },
+];
+
+export const links = [
+  { label: "email", url: "mailto:guilhermeulopes.work@gmail.com" },
+  { label: "github", url: "https://github.com/guilopeszw" },
+  { label: "linkedin", url: "https://www.linkedin.com/in/guilherme-u-lopes/" },
+  { label: "x", url: "https://x.com/guilopeszw" },
+  { label: "book a call", url: "https://cal.com/guilhermeulopes" },
 ];
