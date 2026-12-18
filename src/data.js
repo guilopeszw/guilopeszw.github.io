@@ -45,7 +45,7 @@ export const awards = [
   },
   {
     label: "converge challenge, powered by tako", logo: "tako.png", when: "nov 2026",
-    children: [{ label: "3rd place", children: [{ label: "daiku, ai agents that take paperwork off site engineers' hands" }] }],
+    children: [{ label: "3rd place", children: [{ label: "daiku, ai agents that take paperwork off construction sites" }] }],
   },
 ];
 
