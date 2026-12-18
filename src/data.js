@@ -7,11 +7,10 @@ export const bio = [
 
 export const writing = [
   {
-    title: "what does an ai project leave behind for the next one",
+    title: "o que um projeto de ai deixa para o próximo",
     with: "rodrigo bobrow",
     date: "nov 2026",
-    summary: "when ai picks most of the foundation, what one project hands to the next also includes what nobody checked. in portuguese.",
-    url: "https://tela.com/blog/what-does-an-ai-project-leave-behind-for-the-next-one",
+    url: "/blog/what-does-an-ai-project-leave-behind-for-the-next-one/",
   },
 ];
 

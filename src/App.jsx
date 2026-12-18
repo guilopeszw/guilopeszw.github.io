@@ -6,20 +6,21 @@ const ext = { target: "_blank", rel: "noopener" };
 export default function App() {
   return (
     <main>
-      <header>
+      <header className="intro">
+        <div>
+          <h1>guilherme lopes</h1>
+          {bio.map((p, i) => <p key={i}>{p}</p>)}
+        </div>
         <Sketch />
-        <h1>guilherme lopes</h1>
-        {bio.map((p, i) => <p key={i}>{p}</p>)}
       </header>
 
       <section aria-labelledby="writing">
         <h2 id="writing">writing</h2>
         <ul>
           {writing.map((w) => (
-            <li key={w.url}>
-              <a href={w.url} {...ext}>{w.title} <span aria-hidden="true">↗</span></a>
-              <p>{w.summary}</p>
-              <p className="meta">with {w.with} · tela blog · {w.date}</p>
+            <li key={w.url} className="row">
+              <a href={w.url}>{w.title}</a>
+              <span className="meta">with {w.with} · {w.date}</span>
             </li>
           ))}
         </ul>
