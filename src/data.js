@@ -18,16 +18,18 @@ export const experience = [
   },
   {
     label: "aria/lotep", logo: "aria.jpg", when: "nov 2025 — now",
-    children: [{ label: "researcher", children: [{ label: "researching betting fraud with the civil police of paraíba" }] }],
+    children: [{ label: "researcher", children: [{ label: "built scalable apis processing 3m+ betting events monthly with the civil police of paraíba and lotep" }] }],
   },
   {
-    label: "tail", logo: "tail.jpg",
+    label: "tail", logo: "tail.jpg", fx: "bright", whenClosed: "jul 2025 — now",
     children: [
-      { label: "music and accessibility researcher", when: "mar — aug 2026", url: "https://github.com/TailUFPB/SENTE-AI", children: [{ label: "sente.ai, a model that turns music into haptics" }] },
+      { label: "team lead", when: "aug 2026 — now", children: [{ label: "led 10 trainees in the 2026.2 rotation and built the tail website" }] },
+      { label: "researcher", when: "mar — aug 2026", url: "https://github.com/TailUFPB/SENTE-AI", children: [{ label: "built a model that turns music into haptics" }] },
+      { label: "trainee", when: "jul 2025 — mar 2026", children: [{ label: "led a team of 5 to build produce.it, a pytorch mixing assistant" }] },
     ],
   },
   {
-    label: "moises", logo: "moises.png", when: "sep — dec 2025",
+    label: "moises", logo: "moises_c.png", when: "sep — dec 2025",
     children: [{ label: "volunteer swe", children: [{ label: "built a sub-5ms chord-recognition api" }] }],
   },
   {
@@ -38,7 +40,7 @@ export const experience = [
 
 export const awards = [
   {
-    label: "victor lazarte × pedro franceschi × cognition × trilha", logo: "hackia.png", when: "dec 2026",
+    label: "victor lazarte × pedro franceschi × cognition × trilha", logo: "cognition.png", fx: "invert", when: "dec 2026",
     children: [{ label: "1st place", children: [{ label: "noid, an ai agent that investigates and isolates compromised iot devices" }] }],
   },
   {

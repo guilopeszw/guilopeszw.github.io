@@ -9,10 +9,11 @@ function Label({ node, top, slash = true }) {
   return (
     <>
       <span className={top ? "dir" : "leaf"}>
-        {node.logo && <img className={node.invert ? "logo invert" : "logo"} src={"/logos/" + node.logo} alt="" width="14" height="14" />}
+        {node.logo && <img className={"logo " + (node.fx || "")} src={"/logos/" + node.logo} alt="" width="14" height="14" />}
         {text}{top && slash ? "/" : ""}
       </span>
       {node.when && <span className="meta">{node.when}</span>}
+      {node.whenClosed && <span className="meta closed-only">{node.whenClosed}</span>}
     </>
   );
 }

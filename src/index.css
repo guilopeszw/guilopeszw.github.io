@@ -65,7 +65,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; }
 footer a { font-weight: 400; color: var(--muted); }
 
 /* degree sits beside the name like a credential: lighter, smaller, set apart by space */
-.degree { margin-left: 0.6rem; font-size: 11px; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); font-variant: small-caps; }
+.degree { margin-left: 0.5rem; font-weight: 400; color: var(--muted); }
 
 /* role line, with the tagline indented like a tab stop */
 .title { color: var(--fg); }
@@ -114,6 +114,9 @@ p.title + p.tagline { margin-top: 0.15rem; }
 .tree .meta { white-space: nowrap; }
 .logo { width: 14px; height: 14px; border-radius: 3px; margin-right: 0.45rem; vertical-align: -2px; filter: grayscale(1); opacity: 0.85; }
 .logo.invert { filter: grayscale(1) invert(1); }
+.logo.bright { filter: grayscale(1) brightness(3) contrast(1.4); opacity: 1; }
+/* a date that only shows while its folder is closed */
+.tree details[open] > summary .closed-only { display: none; }
 
 /* the drawing: revealed top to bottom once, then the line keeps a light hand-drawn wobble */
 .sketch {
